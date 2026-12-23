@@ -1,188 +1,189 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fce7f3">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fce7f3" />
 
-  <title>InvestIQ - Crypto Market Tracker</title>
+    <title>InvestIQ - Crypto Market Tracker</title>
 
+    <script src="https://cdn.tailwindcss.com"></script>
 
-  <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+      };
 
+      if (localStorage.getItem("theme-invetIQ") === "dark") {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
 
-  <script>
-    tailwind.config = {
-      darkMode: "class"
-    };
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+  </head>
 
-    if (localStorage.getItem("theme-invetIQ") === "dark") {
-      document.documentElement.classList.add("dark");
-    }
-  </script>
-
-  
-  <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-</head>
-
-<body class="min-h-screen bg-pink-50 text-gray-900 transition-colors duration-300 dark:bg-[#180d18] dark:text-white">
-
-  <!-- HEADER -->
-  <header class="sticky top-0 z-50 border-b border-pink-200 bg-pink-200/95 backdrop-blur-md dark:border-pink-900 dark:bg-[#281025]/95">
-
-    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4">
-
-     
-      <div class="flex items-center gap-2">
-
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-pink-600 text-white">
-          <i class="fa-solid fa-chart-line text-xl"></i>
-        </div>
-
-        <div>
-          <h1 class="text-xl font-extrabold text-pink-800 dark:text-pink-300">
-            InvestIQ
-          </h1>
-
-          <p class="hidden text-xs text-gray-600 dark:text-gray-400 sm:block">
-            Crypto Market Tracker
-          </p>
-        </div>
-
-      </div>
-
-    
-      <div class="flex items-center gap-2 sm:gap-4">
-
-      
-        <div class="flex items-center gap-2 rounded-xl border border-pink-300 bg-pink-100 px-2 py-2 dark:border-pink-800 dark:bg-pink-950 sm:px-3">
-
-          <div class="flex h-8 w-8 items-center justify-center rounded-full bg-pink-600 text-white">
-            <i class="fa-solid fa-user"></i>
+  <body
+    class="min-h-screen bg-pink-50 text-gray-900 transition-colors duration-300 dark:bg-[#180d18] dark:text-white"
+  >
+    <!-- HEADER -->
+    <header
+      class="sticky top-0 z-50 border-b border-pink-200 bg-pink-200/95 backdrop-blur-md dark:border-pink-900 dark:bg-[#281025]/95"
+    >
+      <div
+        class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4"
+      >
+        <div class="flex items-center gap-2">
+          <div
+            class="flex h-10 w-10 items-center justify-center rounded-xl bg-pink-600 text-white"
+          >
+            <i class="fa-solid fa-chart-line text-xl"></i>
           </div>
 
-          <div class="hidden sm:block">
-            <p class="text-xs text-gray-600 dark:text-pink-200">
-              User ID
-            </p>
-
-            <p class="text-sm font-bold text-pink-800 dark:text-pink-300">
-              ASHISH001
+          <div>
+            <h1 class="text-xl font-extrabold text-pink-800 dark:text-pink-300">
+              InvestIQ
+            </h1>
+            <p class="hidden text-xs text-gray-600 dark:text-gray-400 sm:block">
+              Crypto Market Tracker
             </p>
           </div>
-
         </div>
 
-      
-        <button
-          id="themeBtn"
-          onclick="toggleTheme()"
-          class="flex h-10 w-10 items-center justify-center rounded-xl bg-pink-600 text-white transition hover:bg-pink-700"
-          title="Change Theme"
-        >
-          <i id="themeIcon" class="fa-solid fa-moon"></i>
-        </button>
+        <div class="flex items-center gap-2 sm:gap-4">
+          <div
+            class="flex items-center gap-2 rounded-xl border border-pink-300 bg-pink-100 px-2 py-2 dark:border-pink-800 dark:bg-pink-950 sm:px-3"
+          >
+            <div
+              class="flex h-8 w-8 items-center justify-center rounded-full bg-pink-600 text-white"
+            >
+              <i class="fa-solid fa-user"></i>
+            </div>
 
-       
-        <button
-          class="rounded-xl bg-pink-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-pink-700"
-        >
-          <i class="fa-solid fa-heart"></i>
-          <span class="hidden sm:inline"> Watchlist</span>
-          <span id="watchCount">0</span>
-        </button>
+            <div class="hidden sm:block">
+              <p class="text-xs text-gray-600 dark:text-pink-200">User ID</p>
+              <p class="text-sm font-bold text-pink-800 dark:text-pink-300">
+                ASHISH001
+              </p>
+            </div>
+          </div>
 
+          <button
+            id="themeBtn"
+            onclick="toggleTheme()"
+            class="flex h-10 w-10 items-center justify-center rounded-xl bg-pink-600 text-white transition hover:bg-pink-700"
+            title="Change Theme"
+          >
+            <i id="themeIcon" class="fa-solid fa-moon"></i>
+          </button>
+
+          <button
+            class="rounded-xl bg-pink-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-pink-700"
+          >
+            <i class="fa-solid fa-heart"></i>
+            <span class="hidden sm:inline"> Watchlist</span>
+            <span id="watchCount">0</span>
+          </button>
+        </div>
       </div>
+    </header>
 
-    </div>
+    <main class="mx-auto max-w-7xl px-4 py-8">
+      <!-- HERO SECTION -->
+      <section
+        class="mb-8 rounded-3xl bg-gradient-to-r from-pink-300 to-pink-200 p-6 dark:from-[#64164b] dark:to-[#35142f] sm:p-10"
+      >
+        <p class="mb-2 font-semibold text-pink-800 dark:text-pink-200">
+          WELCOME TO INVESTIQ
+        </p>
 
-  </header>
+        <h2
+          class="mb-3 text-3xl font-extrabold text-gray-900 dark:text-white sm:text-4xl"
+        >
+          Track Crypto Markets
+        </h2>
 
- 
-  <main class="mx-auto max-w-7xl px-4 py-8">
+        <p
+          class="max-w-xl text-sm text-gray-700 dark:text-pink-100 sm:text-base"
+        >
+          Explore top cryptocurrencies, check live prices and manage your
+          personal watchlist.
+        </p>
 
-   
-    <section class="mb-8 rounded-3xl bg-gradient-to-r from-pink-300 to-pink-200 p-6 dark:from-[#64164b] dark:to-[#35142f] sm:p-10">
+        <div class="mt-5">
+          <button
+            onclick="loadCoins()"
+            class="rounded-xl bg-pink-700 px-5 py-3 font-semibold text-white hover:bg-pink-800"
+          >
+            <i class="fa-solid fa-rotate mr-2"></i>
+            Refresh Market
+          </button>
+        </div>
+      </section>
 
-      <p class="mb-2 font-semibold text-pink-800 dark:text-pink-200">
-        WELCOME TO INVESTIQ
+      <section class="mb-6">
+        <div class="mb-4 flex flex-col gap-3 sm:flex-row">
+          <div class="relative flex-1">
+            <i
+              class="fa-solid fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+            ></i>
+
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search coin name or symbol..."
+              class="w-full rounded-xl border border-pink-200 bg-white py-3 pl-11 pr-4 outline-none focus:border-pink-500 dark:border-pink-900 dark:bg-[#281525]"
+            />
+          </div>
+
+          <select
+            id="sortSelect"
+            class="rounded-xl border border-pink-200 bg-white px-4 py-3 outline-none focus:border-pink-500 dark:border-pink-900 dark:bg-[#281525]"
+          >
+            <option value="rank">Sort by Rank</option>
+            <option value="price">Price: High to Low</option>
+            <option value="change">24h Change: High to Low</option>
+            <option value="market">Market Cap: High to Low</option>
+          </select>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer
+      class="mt-10 border-t border-pink-200 bg-pink-100 py-6 text-center dark:border-pink-900 dark:bg-[#281025]"
+    >
+      <p class="text-sm text-gray-600 dark:text-pink-200">
+        © 2026 InvestIQ. Crypto Market Tracker.
       </p>
 
-      <h2 class="mb-3 text-3xl font-extrabold text-gray-900 dark:text-white sm:text-4xl">
-        Track Crypto Markets
-      </h2>
-
-      <p class="max-w-xl text-sm text-gray-700 dark:text-pink-100 sm:text-base">
-        Explore top cryptocurrencies, check live prices and manage your
-        personal watchlist.
+      <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+        Data provided by CoinGecko API
       </p>
+    </footer>
 
-     
-      <div class="mt-5">
+    <script>
+      const THEME_KEY = "theme-invetIQ";
 
-        <button
-          onclick="loadCoins()"
-          class="rounded-xl bg-pink-700 px-5 py-3 font-semibold text-white hover:bg-pink-800"
-        >
-          <i class="fa-solid fa-rotate mr-2"></i>
-          Refresh Market
-        </button>
+      function updateThemeIcon() {
+        const isDark = document.documentElement.classList.contains("dark");
 
-      </div>
+        document.getElementById("themeIcon").className = isDark
+          ? "fa-solid fa-sun"
+          : "fa-solid fa-moon";
+      }
 
-    </section>
+      function toggleTheme() {
+        const isDark = document.documentElement.classList.toggle("dark");
 
-  </main>
+        localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
 
-  <!-- FOOTER -->
-  <footer class="mt-10 border-t border-pink-200 bg-pink-100 py-6 text-center dark:border-pink-900 dark:bg-[#281025]">
-
-    <p class="text-sm text-gray-600 dark:text-pink-200">
-      © 2026 InvestIQ. Crypto Market Tracker.
-    </p>
-
-    <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-      Data provided by CoinGecko API
-    </p>
-
-  </footer>
-
- 
-  <script>
-
-  
-    const THEME_KEY = "theme-invetIQ";
-
-   
-    function updateThemeIcon() {
-
-      const isDark = document.documentElement.classList.contains("dark");
-
-      document.getElementById("themeIcon").className = isDark
-        ? "fa-solid fa-sun"
-        : "fa-solid fa-moon";
-
-    }
-
-   
-    function toggleTheme() {
-
-      const isDark = document.documentElement.classList.toggle("dark");
-
-      localStorage.setItem(
-        THEME_KEY,
-        isDark ? "dark" : "light"
-      );
+        updateThemeIcon();
+      }
 
       updateThemeIcon();
-
-    }
-
-   
-    updateThemeIcon();
-
-  </script>
-
-</body>
+    </script>
+  </body>
 </html>
