@@ -74,6 +74,7 @@
 
           <button
             id="themeBtn"
+            onclick="toggleTheme()"
             class="flex h-10 w-10 items-center justify-center rounded-xl bg-pink-600 text-white transition hover:bg-pink-700"
             title="Change Theme"
           >
@@ -93,9 +94,7 @@
       </div>
     </header>
 
-   
     <main class="mx-auto max-w-7xl px-4 py-8">
-      
       <section
         class="rounded-3xl bg-gradient-to-r from-pink-300 to-pink-200 p-6 dark:from-[#64164b] dark:to-[#35142f] sm:p-10"
       >
@@ -109,7 +108,6 @@
       </section>
     </main>
 
-   
     <footer
       class="mt-10 border-t border-pink-200 bg-pink-100 py-6 text-center dark:border-pink-900 dark:bg-[#281025]"
     >
@@ -117,5 +115,27 @@
         © 2026 InvestIQ. Crypto Market Tracker.
       </p>
     </footer>
+
+    <script>
+      const THEME_KEY = "theme-invetIQ";
+
+      function updateThemeIcon() {
+        const isDark = document.documentElement.classList.contains("dark");
+
+        document.getElementById("themeIcon").className = isDark
+          ? "fa-solid fa-sun"
+          : "fa-solid fa-moon";
+      }
+
+      function toggleTheme() {
+        const isDark = document.documentElement.classList.toggle("dark");
+
+        localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+
+        updateThemeIcon();
+      }
+
+      updateThemeIcon();
+    </script>
   </body>
 </html>
